@@ -1,7 +1,7 @@
 # Hashcat WPA/WPA2 Server
 
-[![Version](https://img.shields.io/badge/version-1.1.2--alpha-blue.svg)](https://github.com/EpicNori/Hashcat-Pwnagotchi-server)
-[![Platform](https://img.shields.io/badge/platform-Linux-orange.svg)](https://github.com/EpicNori/Hashcat-Pwnagotchi-server)
+[![Version](https://img.shields.io/badge/version-1.1.2--alpha-blue.svg)](https://github.com/desquerteur/Hashcat-Pwnagotchi-server)
+[![Platform](https://img.shields.io/badge/platform-Linux-orange.svg)](https://github.com/desquerteur/Hashcat-Pwnagotchi-server)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 A Linux WPA/WPA2 cracking dashboard built around Hashcat. It provides a web UI for capture uploads, task routing, device monitoring, result review, Pwnagotchi uploads, and safe in-place updates while keeping user data separate from application code.
@@ -46,7 +46,7 @@ A Linux WPA/WPA2 cracking dashboard built around Hashcat. It provides a web UI f
 This is the simplest path if you already have Docker or CasaOS running. Open the terminal on the server and run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EpicNori/Hashcat-Pwnagotchi-server/main/docker/easy-install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/desquerteur/Hashcat-Pwnagotchi-server/main/docker/easy-install.sh | bash
 ```
 
 The script asks for an admin password, downloads the project, builds the Docker image locally, starts the container, and prints the dashboard URL.
@@ -54,7 +54,7 @@ The script asks for an admin password, downloads the project, builds the Docker 
 For NVIDIA GPU mode, use:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EpicNori/Hashcat-Pwnagotchi-server/main/docker/easy-install.sh | HASHCAT_WPA_DOCKER_GPU=1 bash
+curl -fsSL https://raw.githubusercontent.com/desquerteur/Hashcat-Pwnagotchi-server/main/docker/easy-install.sh | HASHCAT_WPA_DOCKER_GPU=1 bash
 ```
 
 Open the dashboard at:
@@ -66,7 +66,7 @@ http://SERVER_IP:9111
 ### Debian, Ubuntu, Kali
 
 ```bash
-curl -sL https://raw.githubusercontent.com/EpicNori/Hashcat-Pwnagotchi-server/main/install.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/desquerteur/Hashcat-Pwnagotchi-server/main/install.sh | sudo bash
 ```
 
 After installation, open:
@@ -92,7 +92,7 @@ wsl --install -d Ubuntu
 After rebooting if Windows asks for it and finishing the first Ubuntu user setup, run:
 
 ```powershell
-wsl -d Ubuntu -u root -- bash -lc "apt-get update && apt-get install -y curl ca-certificates && curl -sL https://raw.githubusercontent.com/EpicNori/Hashcat-Pwnagotchi-server/main/install.sh | bash"
+wsl -d Ubuntu -u root -- bash -lc "apt-get update && apt-get install -y curl ca-certificates && curl -sL https://raw.githubusercontent.com/desquerteur/Hashcat-Pwnagotchi-server/main/install.sh | bash"
 ```
 
 Open:
@@ -193,7 +193,7 @@ Because this form requires an existing image name and does not build from GitHub
 
 ```bash
 cd /DATA/AppData
-git clone https://github.com/EpicNori/Hashcat-Pwnagotchi-server.git
+git clone https://github.com/desquerteur/Hashcat-Pwnagotchi-server.git
 cd Hashcat-Pwnagotchi-server
 docker build -f docker/Dockerfile -t hashcat-pwnagotchi-server:1.1.2-alpha .
 ```
@@ -205,7 +205,7 @@ Then fill the CasaOS form like this:
 | `Docker-Image` | `hashcat-pwnagotchi-server` |
 | `Tag` | `1.1.2-alpha` |
 | `Title` | `Hashcat Pwnagotchi Server` |
-| `Icon-URL` | `https://cdn.jsdelivr.net/gh/EpicNori/Hashcat-Pwnagotchi-server@main/app/static/pwnagotchi-device.svg` |
+| `Icon-URL` | `https://cdn.jsdelivr.net/gh/desquerteur/Hashcat-Pwnagotchi-server@main/app/static/pwnagotchi-device.svg` |
 | `Web UI` | `http://<CASAOS_IP>:9111/` |
 | `Netzwerk` | `bridge` |
 | `Containername` | `hashcat-pwnagotchi-server` |
@@ -345,7 +345,7 @@ Add this repository URL to your existing `main.custom_plugin_repos` list in `/et
 
 ```toml
 main.custom_plugin_repos = [
-    "https://github.com/EpicNori/Hashcat-Pwnagotchi-server/archive/refs/heads/main.zip"
+    "https://github.com/desquerteur/Hashcat-Pwnagotchi-server/archive/refs/heads/main.zip"
 ]
 ```
 
