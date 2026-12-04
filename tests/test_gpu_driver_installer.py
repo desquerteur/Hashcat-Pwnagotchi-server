@@ -15,7 +15,7 @@ class GpuDriverInstallerTests(unittest.TestCase):
 
     def run_installer(self, lspci_output, fake_packages, os_release, ubuntu_drivers_devices="",
                       nvidia_smi_l_output="", hashcat_info_output="", create_hashcat=True,
-                      ignore_host_gpu_tools=True):
+                      ignore_host_gpu_tools=True, wsl=False):
         if self.bash is None:
             self.skipTest("bash is not available")
         with tempfile.TemporaryDirectory(prefix="hashcat-gpu-test-") as temp_name:
@@ -74,6 +74,7 @@ class GpuDriverInstallerTests(unittest.TestCase):
                 export HASHCAT_WPA_DRY_RUN=1
                 export HASHCAT_WPA_IGNORE_HOST_PCI=1
                 export HASHCAT_WPA_IGNORE_HOST_GPU_TOOLS={"1" if ignore_host_gpu_tools else "0"}
+                export HASHCAT_WPA_TEST_WSL={"1" if wsl else "0"}
                 export HASHCAT_WPA_TEST_LSPCI_OUTPUT="{lspci_output}"
                 export HASHCAT_WPA_TEST_UBUNTU_DRIVERS_DEVICES="{ubuntu_drivers_devices}"
                 export HASHCAT_WPA_FAKE_APT_PACKAGES="{fake_packages}"
@@ -171,6 +172,18 @@ class GpuDriverInstallerTests(unittest.TestCase):
         self.assertIn("AMD GPU detected", result.stdout)
         self.assertIn("rocm-opencl-runtime", result.stdout)
         self.assertIn("PROGRESS=success|100|AMD ROCm/OpenCL runtime installation completed", result.stdout)
+
+    def test_amd_gpu_on_wsl_skips_rocm_install(self):
+        result = self.run_installer(
+            "03:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Radeon RX 7900 XT",
+            "pciutils curl ca-certificates gnupg ocl-icd-libopencl1 clinfo rocm-opencl-runtime rocminfo rocm-smi",
+            'ID=ubuntu\nVERSION_ID="24.04"\nVERSION_CODENAME=noble\nID_LIKE=debian\n',
+            wsl=True,
+        )
+
+        self.assertIn("WSL detected with AMD hardware", result.stdout)
+        self.assertIn("PROGRESS=not-applicable|100|", result.stdout)
+        self.assertNotIn("rocm-opencl-runtime installation completed", result.stdout)
 
 
 if __name__ == "__main__":

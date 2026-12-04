@@ -31,6 +31,10 @@ is_arm_arch() {
 }
 
 is_wsl_host() {
+    case "${HASHCAT_WPA_TEST_WSL:-}" in
+        1) return 0 ;;
+        0) return 1 ;;
+    esac
     grep -qiE '(microsoft|wsl)' /proc/sys/kernel/osrelease /proc/version 2>/dev/null
 }
 
